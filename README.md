@@ -91,6 +91,27 @@ Studioからは資料をもとに **約8〜9種類** の成果物を作れます
 
 - 多くの成果物は各ボタンの **“鉛筆マーク”からカスタム指示** できます。**マインドマップも2026年5月にカスタム指示に対応** しました（「マインドマップだけ非対応」という古い情報に注意）✅。
 
+### 2026年4月以降に何が起きたか（タイムライン）
+
+2026年に入り、NotebookLMは矢継ぎ早に進化しました。特に注目の流れ：
+
+- **2026年3月5日 — Cinematic Video Overviews** ✅：Gemini 3 ＋ Nano Banana Pro ＋ Veo 3 による“映像的”な解説動画。英語のみ・18歳以上・当初はGoogle AI Ultra（1日20本まで）。3月中旬にAI Pro／Workspaceへ拡大。
+- **2026年3月 — スライド／インフォグラフィックの強化** ✅：スライドは各枚にフィードバックして再生成可能。インフォグラフィックは **10スタイル**（Sketch Note／Kawaii／Professional／Scientific／Anime／Clay／Editorial／Instructional／Bento Grid／Bricks）から選べる。
+- **2026年4月 — Google Classroom連携** ✅：Classroom から直接ノートを作成し、クラスの資料を取り込める。
+- **2026年5月（Google I/O 2026）**：**Notebooks in Gemini** ✅（Geminiの「＋」でノートを添付、**双方向同期**＝どちらで足したソース・改名・カスタム指示も両方に反映）／**追加済みDrive資料の自動同期**（5月26日。※Deep ResearchがDriveを検索するのではなく、既に追加したDrive文書を最新に保つ機能）／マインドマップをプロンプトで方向づけ 🔶。
+- **2026年6月8〜9日 — 過去最大級の大型アップグレード** ✅（あなたが例示したツイート＝この告知）。
+
+### 6月の大型アップグレード（“調べる”から“作る”へ）
+
+2026年6月、NotebookLMは **Gemini 3.5** と **Antigravity**（Googleのエージェント基盤）ベースに刷新されました。今回いちばん大きい変化です（✅ 公式ブログ／6/9 @NotebookLM 公式ツイート）。
+
+- **各ノートに“セキュアなクラウドコンピュータ”**：NotebookLMが **コードを書いて実行** できるように。**100以上のソフトウェアスキル**を内蔵。
+- **チャットから知識ベースを構築**：ソースを事前に用意しなくてOK。ゆるいアイデアから始めると、**Google検索で良質なソースを見つけて**ノートに追加してくれる。
+- **実用ファイルを直接出力**：チャート（PNG/SVG）、**Excel（xlsx）**、**PowerPoint（pptx）**、PDF、CSV/JSON、Word/Markdown、**画像（Nano Banana）** まで。
+- 当初は **Google AI Ultra／Workspace business**（AI Ultra・Expanded Access）向けにWebから提供、順次拡大。
+
+これで NotebookLM は「資料を読むだけ」から **「調べて・分析して・成果物まで作る」** ツールに変わりました。この動画の“撮影のきっかけ”にできる、いちばんホットな話題です。
+
 > ※ NotebookLMは進化が速く、機能名・数・提供範囲は変わります。最終確認は必ず公式で。
 
 ---
@@ -382,7 +403,8 @@ nlm doctor                                   # 設定の健康診断
 ## 出典
 
 - **技法の元ネタ**：えーたん さん（X [@ai_jitan](https://x.com/ai_jitan)）の一連の記事（26人の従業員／円卓会議／積読をメンターに／プロンプト図書館／Claude Fable 5×NotebookLM／カスタムプロンプト全解説）。**本資料のプロンプトは転載でなく改変版**。
-- **NotebookLM（公式）**：https://notebooklm.google.com/ ／ Google I/O 2026・Google Labs 各発表（Audio Overview 50言語=2025-04、Video Overview 80言語=2025-08、Cinematic=2026-03、Deep Research=2025-11、料金枠）。
+- **NotebookLM（公式）**：https://notebooklm.google.com/ ／ Google I/O 2026・Google Labs・Workspace Updates 各発表（Audio Overview 50言語=2025-04、Video Overview 80言語=2025-08、Cinematic=2026-03-05、インフォグラフィック10スタイル・スライド修正=2026-03、Classroom連携=2026-04、Notebooks in Gemini双方向=2026-04-08、Deep Research=2025-11、料金枠）。
+- **2026年6月 大型アップグレード（公式）**：https://blog.google/innovation-and-ai/products/notebooklm/better-research-notebooklm/ ／ @NotebookLM 2026-06-09 告知 https://x.com/NotebookLM/status/2064016460964585549 （Gemini 3.5＋Antigravity・クラウドPCでコード実行・Excel/PPT/画像出力・チャットから知識ベース構築）。
 - **Claude Fable 5（Anthropic）**：2026年6月公開の最上位（Mythos級）。https://www.anthropic.com/news/claude-fable-5-mythos-5 ／ モデルID `claude-fable-5`。
 - **連携ツール（GitHub）**：notebooklm-mcp-cli（jacob-bd・MIT）https://github.com/jacob-bd/notebooklm-mcp-cli ／ notebooklm-py（teng-lin・MIT）https://github.com/teng-lin/notebooklm-py
 - **取り込みツール**：0秒読書（ソースネクスト）https://www.sourcenext.com/product/0000014988/ ／ CZUR（ブックスキャナー）

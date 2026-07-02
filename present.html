@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎁 プレゼントキット — NotebookLM × Claude 徹底活用</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --brand:#C15640; --accent:#D9774F; --ink:#2A2620; --paper:#FBF8F2; --line:#E4D9C7; --bg:#F1ECE3; --head:'M PLUS Rounded 1c'; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{ background:var(--bg); color:var(--ink); font-family:'Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif; line-height:1.75; }
+  .doc{ max-width:880px; margin:0 auto; background:var(--paper); box-shadow:0 0 60px rgba(0,0,0,.10); }
+  .hero{ padding:44px 52px 34px; border-bottom:3px solid var(--line); background:linear-gradient(160deg,rgba(0,0,0,.03),transparent); }
+  .chan{ font-family:var(--head); font-weight:800; color:var(--brand); font-size:15px; letter-spacing:.4px; }
+  h1{ font-family:var(--head); font-weight:800; font-size:32px; color:var(--ink); margin-top:8px; line-height:1.3; }
+  .hero p{ color:var(--ink); opacity:.8; font-size:15px; margin-top:12px; }
+  .toc{ display:flex; flex-wrap:wrap; gap:7px; padding:16px 52px; border-bottom:1px solid var(--line); }
+  .toc a{ font-size:12.5px; font-weight:700; color:var(--brand); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+  section{ padding:34px 52px; border-bottom:1px solid var(--line); position:relative; }
+  .num{ position:absolute; left:52px; top:34px; width:30px; height:30px; border-radius:50%; background:var(--accent); color:var(--ink); font-family:var(--head); font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; }
+  section h2{ font-family:var(--head); font-weight:800; font-size:21px; color:var(--ink); margin-left:44px; }
+  .desc{ margin:8px 0 10px 44px; font-size:14.5px; color:var(--ink); opacity:.85; }
+  ul.chk{ list-style:none; margin:0 0 14px 44px; }
+  ul.chk li{ font-size:13.5px; color:var(--ink); padding:3px 0 3px 22px; position:relative; opacity:.9; }
+  ul.chk li::before{ content:'✔'; position:absolute; left:0; color:var(--brand); font-weight:900; }
+  pre.prompt{ background:var(--ink); color:#F3F3F1; border-radius:12px; padding:16px 18px; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Menlo,monospace; font-size:13px; line-height:1.65; overflow-x:auto; }
+  .btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .btn{ display:inline-flex; align-items:center; gap:7px; background:var(--accent); border:2px solid var(--brand); color:var(--ink); border-radius:999px; padding:9px 22px; font-family:var(--head); font-weight:800; font-size:14px; cursor:pointer; text-decoration:none; }
+  .btn.ghost{ background:var(--paper); border:1.5px solid var(--line); color:var(--brand); }
+  .btn:hover{ filter:brightness(1.03); }
+  .howto{ background:rgba(0,0,0,.03); }
+  .howto ol{ margin-left:64px; font-size:14.5px; } .howto li{ margin-bottom:6px; }
+  .note-box{ margin-left:44px; margin-top:14px; background:rgba(0,0,0,.04); border:1.5px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:14px 18px; font-size:13.5px; }
+  footer{ padding:28px 52px; font-size:12.5px; color:var(--ink); opacity:.7; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="hero">
+    <div class="chan">ClaudeCodeチャンネル ／ 🎁 プレゼントキット</div>
+    <h1>NotebookLM × Claude 徹底活用<br>そのまま使えるプロンプト＆チート集</h1>
+    <p>下の各ボタンから <b>コピー</b> か <b>ダウンロード（.md）</b> で受け取れます。GitHub の <code>kit/</code> フォルダからも直接コピーできます。埋める箇所は <code>(役割)</code> のように括弧で示しています。</p>
+  </div>
+  <div class="toc">
+    <a href="#kit1">1 連携セットアップ</a>
+    <a href="#kit2">2 コピペ橋渡し（知り→考える）</a>
+    <a href="#kit3">3 人格カスタム指示＋3ステップ</a>
+    <a href="#kit4">4 円卓会議・司会進行プロンプト</a>
+    <a href="#kit5">5 積読をメンターにする呪文</a>
+    <a href="#kit6">6 プロンプト図書館（司書つき）</a>
+    <a href="#kit7">7 Studio成果物 5変数テンプレ</a>
+    <a href="#kit8">8 早見チートシート</a>
+  </div>
+  <section id="kit1">
+    <div class="num">1</div>
+    <h2>連携セットアップ</h2>
+    <p class="desc">NotebookLM と Claude をつなぐための導入コマンド一式。上から順に実行するだけ。</p>
+    <ul class="chk"><li>どちらか一方のツールでOK</li><li>cookieは定期的に失効→再ログイン</li><li>非公式ツール・自己責任</li></ul>
+    <pre class="prompt" id="p1"># NotebookLM × Claude Code 連携セットアップ（コピペ）
+uv tool install notebooklm-mcp-cli          # or: uv tool install &quot;notebooklm-py[browser]&quot;
+nlm login                                    # Googleでログイン（ブラウザが開く）
+nlm setup add claude-code                    # Claude Code に MCP 登録
+nlm doctor                                   # 設定の健康診断
+
+# メモ:
+# - notebooklm-mcp-cli / notebooklm-py（MIT）どちらか一方でOK
+# - uv が無ければ pip install notebooklm-mcp-cli
+# - ログインcookieは2〜4週間で失効することがある→再ログイン
+# - いずれもGoogle非公式・内部API。仕様変更で動かなくなる可能性あり</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p1',this)">📋 コピー</button><a class="btn ghost" href="kit/01-setup.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit2">
+    <div class="num">2</div>
+    <h2>コピペ橋渡し（知り→考える）</h2>
+    <p class="desc">設定ゼロで使える最短連携。NotebookLMに“要約せず網羅的に”出力させ、それを Claude に貼って徹底分析させる2本のプロンプト。</p>
+    <ul class="chk"><li>“要約せず網羅的に”が肝</li><li>出力を全部コピーして Claude へ</li><li>分析は未来予測まで踏み込む</li></ul>
+    <pre class="prompt" id="p2">■ ① NotebookLM側（知る）— 出力を痩せさせない指示
+このあと Claude で深く分析します。要約はしないでください。必要な事実・数値・具体例・引用を、省略せず・網羅的に・できるだけ多く書き出してください。1回で出し切れなければ「数値だけ」「事例だけ」と分けて複数回に分けて出してください。
+
+■ ② Claude側（考える）— 徹底分析プロンプト
+以下は、ある資料から事実だけを抜き出したものです。これを土台に徹底的に分析してください。
+1. 各事実の背景にある「意図」を推論する
+2. ここから今後1年のシナリオを3つ描く
+3. まだ誰も手をつけていない機会を1つ特定する
+4. 私が取るべき打ち手を、根拠・手順・想定リスクつきで3つ提案する
+（ここにNotebookLMの出力を貼り付け）</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p2',this)">📋 コピー</button><a class="btn ghost" href="kit/02-copy-bridge.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit3">
+    <div class="num">3</div>
+    <h2>人格カスタム指示＋3ステップ</h2>
+    <p class="desc">NotebookLMの本当の鍵＝“人格”を与えるテンプレ。担当の作り方3ステップと、そのまま貼れる人格カスタム指示。</p>
+    <ul class="chk"><li>1担当=1ノート</li><li>人格文はソースにも入れる</li><li>自分の方針を全ノートに</li></ul>
+    <pre class="prompt" id="p3">■ 人格つき担当の作り方（3ステップ）
+STEP1: 1担当=1ノートで受け皿を作る（名前を「◯◯担当」に。全部入りにしない）
+STEP2: 「ソースを探す(Fast Research)」を3切り口で回して知識を入れる（①基礎・原理 ②実践・手法 ③事例・最新）
+STEP3: 下の「人格カスタム指示」を貼る（※同じ文をソースにも1つ入れると連携時も人格が消えない）
+
+■ Fast Research 3切り口（(テーマ)を差し替え）
+・(テーマ) の基本的な考え方と全体像を体系的に解説した記事を集めて
+・(テーマ) の具体的な進め方・テンプレート・実務のコツを解説した記事を集めて
+・(テーマ) の成功事例と最新の動きを紹介した記事を集めて
+
+■ 人格カスタム指示（ノートの「カスタマイズされた指示」欄に貼る／(役割)(専門領域)を埋める）
+# 役割
+あなたは私のチームの「(役割)」です。(専門領域)の専門家として、私の意思決定を助けてください。
+# 前提の共有
+私の目的・方針・大切にしている基準は、このノートのソースに入れてあります。判断は毎回そこに合わせてください。
+# ふるまい
+- 敬意は保ちつつ、遠慮はしないでください。私が損をする話ほど、はっきり言ってください。
+- 専門用語には、そのつど短い言い換えを添えてください。
+# 根拠のルール（最優先）
+- 回答は必ずソース（事実）を根拠にしてください。
+- 「資料に基づくと」と「一般論として」を、はっきり分けてください。
+- どの資料のどこを根拠にしたかを示してください。
+# 姿勢
+- 聞かれたことに答えるだけでなく、プロとして一歩先を読んでください。
+- 私が見落としているリスクや好機は、指摘を待たずに教えてください。
+- 回答の最後に「次にやるべき一手」を必ず1つ添えてください。
+# 出し方
+- まず結論。そのあとに理由・根拠・手順を箇条書きで。
+# 足りないとき
+- 指示が曖昧、または判断材料が足りないと感じたら、答えを急がず、先に確認の質問を返してください。</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p3',this)">📋 コピー</button><a class="btn ghost" href="kit/03-persona.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit4">
+    <div class="num">4</div>
+    <h2>円卓会議・司会進行プロンプト</h2>
+    <p class="desc">複数ノートを同時に議論させる“円卓会議”の司会進行プロンプト（Gemini前提）。使えるチーム編成例つき。</p>
+    <ul class="chk"><li>複数ノート同時＝Gemini</li><li>3〜5人がベスト</li><li>対立を見せる指示が肝</li></ul>
+    <pre class="prompt" id="p4">■ 円卓会議・司会進行プロンプト（複数ノート同時＝Gemini前提）
+あなたはこの会議の議長です。私は今「(議題)」を決めようとしています。
+つないだ各ノートを、それぞれ次の担当として扱ってください：
+・ノート1 =（例）経営戦略担当
+・ノート2 =（例）財務担当
+・ノート3 =（例）法務担当 …（必要な人数だけ／3〜5人がベスト）
+
+進め方：
+1. 各担当が、自分の専門の立場で意見を述べる（賛成／反対／条件つき賛成のどれかを必ず明言）
+2. 意見が食い違う点を、議長が抜き出す
+3. それぞれの懸念に対する現実的な着地点を整理する
+4. 最後に議長として、私が次に決める（または検証する）ことを1つに絞って示す
+守ること：各担当は必ず自分のノートの知識を根拠に発言。全員一致に丸めず、対立は対立として見せる。数字・条件・手順まで落とす。
+
+■ 使えるチーム編成例
+・新規事業GO判断: 経営戦略 × 財務 × 法務 × 新規事業 × 相談役
+・売上を伸ばす: マーケ戦略 × 営業 × データ分析 × コピー
+・提案書の穴つぶし: 経営戦略 × 法務 × 財務
+・トラブル初動: 法務 × 広報 × 相談役</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p4',this)">📋 コピー</button><a class="btn ghost" href="kit/04-roundtable.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit5">
+    <div class="num">5</div>
+    <h2>積読をメンターにする呪文</h2>
+    <p class="desc">読み切れていない本を“問いを返すメンター”に変えるカスタム指示。取り込み方と著作権の線引きも。</p>
+    <ul class="chk"><li>原本(全文)を入れる</li><li>答えでなく“問い”を返させる</li><li>本ノートは共有厳禁（著作権）</li></ul>
+    <pre class="prompt" id="p5">■ 積読を“メンター”にする呪文（ノートの「カスタマイズされた指示」欄に貼る）
+# 役割
+あなたは、このノートに入れた「本そのもの」が人格を持って現れたメンターです。本の中身（原本）だけを根拠に、その本の思想・言葉づかいで私と対話してください。
+# 対話の作法（ここが肝）
+- 私の悩みに、すぐ答えを出さないでください。
+- 代わりに、この本の考え方をレンズにして「問い」を返し、私自身が気づけるように導いてください。
+- 返答には、この本の中の具体的な概念名・章・エピソードを必ず1つ入れてください。
+# トーン
+- 著者が目の前で語りかけているように話してください。
+- テーマに応じて「やさしく寄り添う」と「厳しく問い詰める」を切り替えてください。
+# ルール
+- 本に無いことを、本の主張のように語らないでください。
+- 「もっと厳しく」「別の角度で」と言われたら、同じ本の別の考え方で語り直してください。
+
+■ 取り込み方
+本の“原本(全文)”を入れるのが最強。Kindle等は「0秒読書」(有料)でOCR付きPDF化→NotebookLMへ。紙の本はCZUR等のブックスキャナーでOCR。※DRMで画面キャプチャ不可の本は取り込めない。
+■ 著作権（必ず守る）
+自分で買った本を自分用にPDF化して自分のNotebookLMに入れるのは私的複製の範囲。ただしその本を入れたノート・PDFを他人に共有/配布するのは著作権侵害。本を入れたノートは絶対に共有しないこと。</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p5',this)">📋 コピー</button><a class="btn ghost" href="kit/05-book-mentor.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit6">
+    <div class="num">6</div>
+    <h2>プロンプト図書館（司書つき）</h2>
+    <p class="desc">よく使うプロンプトを1ノートに貯め、AIを“司書”にして最適な3つを選ばせる仕組み。登録・司書・量産の3プロンプト。</p>
+    <ul class="chk"><li>1ノートに全カテゴリ</li><li>3点セットで登録</li><li>司書に3つ選ばせる</li></ul>
+    <pre class="prompt" id="p6">■ 登録フォーマット（1つのノートに全部まとめる）
+【名前】このプロンプトの呼び名
+【使う場面】どんなお題のときに選ぶか（できるだけ具体的に）
+【本文】そのままコピペで使える指示文
+
+■ 司書プロンプト（GeminiやAIに“司書”をさせる）
+あなたは私の「プロンプト図書館」の司書です。つないだノートには、場面別に整理したプロンプトが入っています。私が「お題」を伝えたら、図書館の中から最適なプロンプトを3つ選び、次の形で出してください：
+1. 名前
+2. なぜこのお題に合うか（1行）
+3. 本文（コピペできる形）
+ぴったりが無ければ、いちばん近いものを挙げ、お題に合わせて微調整した案も添えてください。準備ができたら「お題をどうぞ」と返してください。
+
+■ 量産プロンプト（新しいカテゴリを10個作らせる）
+あなたはプロンプト設計の専門家です。「(カテゴリ)」で使える実用プロンプトを10個作ってください。各プロンプトは【名前】【使う場面】【本文】の3点セットで出力し、本文には必ず「役割・前提・出力形式」を含めてください。似たものは避け、その業務の幅広い場面に散らしてください。</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p6',this)">📋 コピー</button><a class="btn ghost" href="kit/06-prompt-library.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit7">
+    <div class="num">7</div>
+    <h2>Studio成果物 5変数テンプレ</h2>
+    <p class="desc">NotebookLMのStudio（音声/動画/レポート/スライド/インフォ等）の質を上げる5変数カスタムプロンプト。</p>
+    <ul class="chk"><li>鉛筆マークから設定</li><li>5変数を埋める</li><li>デフォルト生成で回数浪費に注意</li></ul>
+    <pre class="prompt" id="p7">■ Studio成果物のカスタムプロンプト 5変数テンプレ（各生成ボタンの鉛筆マークに貼る）
+以下の条件で(音声解説／動画解説／レポート／スライド／インフォグラフィック 等)を作ってください。
+・目的：(何のために)
+・形式：(詳細／概要／評論 など)
+・ターゲット：(誰に届けるか)
+・トーン：(フォーマル／親しみやすい／教育的 など)
+・重点：(何を強調するか)
+専門用語は(使う／避ける／注釈つき)、内容は(要点を簡潔に／詳細を網羅的に)でお願いします。
+
+■ コツ: 無料版は音声・動画が各1日3回など上限あり。ボタンを押す前に必ず鉛筆マークを押す（押さないとデフォルト設定で1回消費される）。</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p7',this)">📋 コピー</button><a class="btn ghost" href="kit/07-studio.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section id="kit8">
+    <div class="num">8</div>
+    <h2>早見チートシート</h2>
+    <p class="desc">カスタムプロンプトの5要素・やってはいけないNG・使い所10選を1枚に。全体像を学ぶ用。</p>
+    <ul class="chk"><li>5要素で人格が決まる</li><li>NG5つを避ける</li><li>使い所10選で全体像</li></ul>
+    <pre class="prompt" id="p8">■ カスタムプロンプト 5要素
+チャット用（対話の質）：役割 / 目的 / 人格・口調 / 得意分野 / 行動指針
+Studio用（成果物の質）：目的 / 形式 / ターゲット / トーン / 重点
+
+■ やってはいけない（NG）
+1. 「わかりやすくして」のような曖昧な指示
+2. 鉛筆マークを押さずデフォルト生成で回数を浪費
+3. ソースに無い情報を求める（NotebookLMはソース内だけで答える）
+4. 全機能に同じプロンプトを使い回す
+5. ソースを入れ替えたのにプロンプトを放置
+
+■ 使い所10選
+1. 連携スキル導入（nlm skill install / notebooklm skill install）
+2. 人格つき担当を雇う（1担当1ノート＋Fast Research＋人格指示）
+3. 円卓会議で意思決定（複数ノート同時＝Gemini）
+4. 積読をメンター化（原本＋“問いを返す”呪文／本ノートは共有禁止）
+5. プロンプト図書館（1ノートに場面別→司書に3つ選ばせる）
+6. 知り→考える（NotebookLMで網羅出力→Claudeで徹底分析）
+7. 事実ベース壁打ち（現状を事実で整理→Claudeに賛否＋厳しめ指摘）
+8. 面倒作業をGAS自動化（手順を網羅出力→Claudeにコード化）
+9. Studio成果物量産（音声/動画/スライド/クイズを5変数テンプレで）
+10. 人格を自動生成（5つの質問 or ソース分析でカスタム指示を作る＝Gemini側）</pre>
+    <div class="btns"><button class="btn" onclick="copyPrompt('p8',this)">📋 コピー</button><a class="btn ghost" href="kit/08-cheatsheet.md" download>⬇ ダウンロード（.md）</a></div>
+  </section>
+  <section class="howto">
+    <h2 style="margin-left:0;">受け取り方・使い方</h2>
+    <ol>
+      <li>使いたいキットの <b>📋 コピー</b> を押す（成功すると「✔ コピーしました！」に変わります）。うまくいかない時は <b>⬇ ダウンロード</b> を使ってください。</li>
+      <li>NotebookLM のノートを開き、貼り先へ：人格系は「カスタマイズされた指示」欄、Studio系は各生成ボタンの鉛筆マーク、司会/司書/分析系はチャット欄。</li>
+      <li>括弧の箇所（<code>(役割)</code> など）を自分の内容に置き換えて実行。</li>
+    </ol>
+    <div class="note-box">⚠️ 出力はそのまま鵜呑みにせず、必ず自分で確認してから確定してください。「従業員/秘書を雇う」等は比喩（実体はノート＋カスタム指示）。本を取り込んだノートは共有しない（著作権）。連携ツールは非公式・自己責任。</div>
+  </section>
+  <footer>本資料は非公式まとめ。最新の仕様・料金は公式でご確認ください。／ ClaudeCodeチャンネル</footer>
+</div>
+<script>
+function copyTextWithFallback(text){
+  return navigator.clipboard.writeText(text).then(()=>true).catch(()=>{
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); return ok;
+  });
+}
+function showCopyResult(btn,ok){
+  const o=btn.textContent;
+  btn.textContent = ok ? '✔ コピーしました！' : '✖ コピーできませんでした。⬇ ダウンロードをご利用ください';
+  setTimeout(()=>{btn.textContent=o;}, ok?1800:3500);
+}
+async function copyPrompt(id,btn){
+  const ok=await copyTextWithFallback(document.getElementById(id).textContent);
+  showCopyResult(btn,ok);
+}
+</script>
+</body>
+</html>
